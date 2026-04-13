@@ -2,9 +2,11 @@ Rails.application.routes.draw do
   # Login & Signup
   get "login", to: "sessions#login"
   post "login", to: "sessions#authenticate"
-  delete "logout", to: "sessions#logout"
+
   get "signup", to: "sessions#signup"
   post "signup", to: "sessions#register"
+
+  delete "logout", to: "sessions#logout"
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   get "up" => "rails/health#show", as: :rails_health_check
