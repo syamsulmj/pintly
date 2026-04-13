@@ -21,9 +21,35 @@
   --color-border-pixel: #2a2a35;
   --color-border-accent: #3d3825;
 
-  /* Fonts */
+  /* Fonts — arcade (auth) */
   --font-display: "Pixelify Sans", ui-monospace, monospace;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ─── Dashboard (Linear-inspired sophisticated dark theme) ──────────────
+     Used for all in-app pages: dashboard, URL list/detail, settings, etc.
+     Keep this zone distinct from the arcade zone above.
+   ─────────────────────────────────────────────────────────────────────── */
+  --color-dash-bg: #08090a;
+  --color-dash-surface: #101112;
+  --color-dash-elevated: #18191c;
+  --color-dash-hover: #1f2024;
+
+  --color-dash-fg: #f7f8f8;
+  --color-dash-fg-muted: #9ca3af;
+  --color-dash-fg-subtle: #6b7280;
+
+  --color-dash-border: #1f2024;
+  --color-dash-border-strong: #2a2b30;
+
+  --color-dash-accent: #5b9fff;
+  --color-dash-accent-hover: #7ab2ff;
+  --color-dash-accent-glow: rgba(91, 159, 255, 0.15);
+
+  --color-dash-success: #22c55e;
+  --color-dash-danger: #ef4444;
+
+  --font-dash-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-dash-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* ─── ANIMATION TIMING — change these to adjust speeds ──────────────────
      The auth page animation timeline:

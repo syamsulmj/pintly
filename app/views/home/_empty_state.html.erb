@@ -1,0 +1,36 @@
+<%#
+  Empty state for the dashboard — shown when the user has zero shortened URLs.
+  Linear-inspired: centered, minimal, single clear CTA.
+%>
+
+<div class="flex flex-col items-center justify-center text-center
+            py-20 px-6
+            bg-dash-surface border border-dash-border rounded-lg">
+
+  <div class="flex items-center justify-center
+              w-12 h-12 rounded-full
+              bg-dash-elevated border border-dash-border-strong
+              mb-5">
+    <%= heroicon "link", variant: :outline,
+          options: { class: "h-5 w-5 text-dash-fg-muted" } %>
+  </div>
+
+  <h2 class="text-[1.05rem] font-semibold text-dash-fg mb-1.5">
+    No links yet
+  </h2>
+  <p class="text-[0.88rem] text-dash-fg-muted max-w-sm mb-6 leading-relaxed">
+    Create your first short link to start tracking clicks and sharing cleaner URLs.
+  </p>
+
+  <%= link_to new_shortened_url_path,
+        class: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md
+                bg-dash-accent text-white text-[0.85rem] font-medium
+                no-underline transition-colors duration-150
+                hover:bg-dash-accent-hover
+                focus-visible:outline-2 focus-visible:outline-offset-2
+                focus-visible:outline-dash-accent" do %>
+    <%= heroicon "plus", variant: :mini,
+          options: { class: "h-4 w-4" } %>
+    New link
+  <% end %>
+</div>
