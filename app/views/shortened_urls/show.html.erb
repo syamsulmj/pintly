@@ -1,0 +1,13 @@
+
+<%= render "layouts/top_nav" %>
+<main class="max-w-xl mx-auto px-5 md:px-8 py-12">
+    <div>
+        helloo 
+        <%= "#{request.base_url}/#{(@shortened_url.short_code)}" %>
+        <%= @shortened_url.target_url %>
+
+        <%= link_to "Edit", edit_shortened_url_path(@shortened_url), class: "px-3.5 py-2 rounded-md text-[0.85rem] text-dash-fg-muted no-underline transition-colors duration-150 hover:bg-dash-hover" %>
+
+        <%= button_to "Delete", @shortened_url, method: :delete, confirm: "Are you sure?", class: "px-3.5 py-2 rounded-md text-[0.85rem] text-dash-fg-muted no-underline transition-colors duration-150 hover:bg-dash-hover" %>
+    </div>
+</main>
