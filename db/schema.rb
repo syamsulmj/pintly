@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_10_114802) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_13_071126) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_10_114802) do
     t.string "country", default: "Unknown", null: false
     t.datetime "created_at", null: false
     t.inet "ip_address", null: false
+    t.decimal "latitude", precision: 9, scale: 6
+    t.decimal "longitude", precision: 9, scale: 6
     t.bigint "shortened_url_id", null: false
     t.datetime "updated_at", null: false
     t.index ["shortened_url_id"], name: "index_visits_on_shortened_url_id"
