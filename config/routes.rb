@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   delete "logout", to: "sessions#logout"
 
   # Shortened URL paths
-  resources :shortened_urls, only: [ :new, :create ]
+  resources :shortened_urls, only: [:show, :new, :create, :destroy, :edit, :update]
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   get "up" => "rails/health#show", as: :rails_health_check
