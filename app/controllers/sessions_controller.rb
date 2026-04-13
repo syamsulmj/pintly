@@ -13,7 +13,7 @@ class SessionsController < ApplicationController
       redirect_to root_path, notice: "Signed in successfully"
     else
       flash.now[:alert] = "Invalid email or password"
-      render :login, status: :unprocessable_entity
+      render :login, status: :unprocessable_content
     end
   end
 
@@ -28,7 +28,7 @@ class SessionsController < ApplicationController
       redirect_to root_path, notice: "Welcome! Account created."
     else
       flash.now[:alert] = @user.errors.full_messages.to_sentence
-      render :signup, status: :unprocessable_entity
+      render :signup, status: :unprocessable_content
     end
   end
 
