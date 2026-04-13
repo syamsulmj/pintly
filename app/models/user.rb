@@ -1,6 +1,6 @@
 class User < ApplicationRecord
   has_secure_password
-  has_many :shortened_urls
+  has_many :shortened_urls, dependent: :destroy
 
   normalizes :email, with: ->(email) { email.strip.downcase }
 
