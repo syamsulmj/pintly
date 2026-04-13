@@ -1,5 +1,6 @@
 <%#
   A single shortened URL as a Linear-style list row.
+  The whole row is a link to the detail page.
 
   Locals (injected by `render collection:`):
     - shortened_url          ShortenedUrl
@@ -8,62 +9,69 @@
 
 <% short_url = "#{request.base_url}/#{shortened_url.short_code}" %>
 
-<article
-  class="group grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_auto_auto] items-center gap-4 md:gap-8
-         px-5 py-4
-         bg-dash-surface border border-dash-border rounded-lg
-         transition-[background-color,border-color] duration-150
-         hover:bg-dash-hover hover:border-dash-border-strong">
+<%= link_to shortened_url_path(shortened_url),
+      class: "group block no-underline
+              bg-dash-surface border border-dash-border rounded-lg
+              px-5 py-4
+              transition-[background-color,border-color] duration-150
+              hover:bg-dash-hover hover:border-dash-border-strong
+              focus-visible:outline-2 focus-visible:outline-offset-2
+              focus-visible:outline-dash-accent" do %>
 
-  <%# Primary content — short link (mono, prominent) + title + target %>
-  <div class="min-w-0">
-    <div class="flex items-center gap-2 mb-1">
-      <%= heroicon "link", variant: :outline,
-            options: { class: "h-3.5 w-3.5 text-dash-fg-subtle shrink-0" } %>
-      <%= link_to short_url, target: "_blank", rel: "noopener",
-            class: "font-dash-mono text-[0.84rem] font-medium
-                    text-dash-fg hover:text-dash-accent
-                    transition-colors truncate" do %>
-        <%= short_url.sub(%r{https?://}, "") %>
-      <% end %>
+  <div class="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_auto_auto]
+              items-center gap-4 md:gap-8">
+
+    <%# Primary content — short link + title + target %>
+    <div class="min-w-0">
+      <div class="flex items-center gap-2 mb-1">
+        <%= heroicon "link", variant: :outline,
+              options: { class: "h-3.5 w-3.5 text-dash-fg-subtle shrink-0" } %>
+        <span class="font-dash-mono text-[0.84rem] font-medium
+                     text-dash-fg group-hover:text-dash-accent
+                     transition-colors truncate">
+          <%= short_url.sub(%r{https?://}, "") %>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 text-[0.78rem] text-dash-fg-muted min-w-0">
+        <span class="truncate">
+          <%= shortened_url.title.presence || "Untitled" %>
+        </span>
+        <span class="text-dash-fg-subtle shrink-0">·</span>
+        <span class="text-dash-fg-subtle truncate">
+          <%= truncate(shortened_url.target_url.sub(%r{https?://}, ""), length: 48) %>
+        </span>
+      </div>
     </div>
 
-    <div class="flex items-center gap-2 text-[0.78rem] text-dash-fg-muted">
-      <span class="truncate">
-        <%= shortened_url.title.presence || "Untitled" %>
+    <%# Clicks %>
+    <div class="hidden md:flex items-center gap-1.5 text-[0.82rem] text-dash-fg-muted min-w-16 justify-end">
+      <%= heroicon "cursor-arrow-rays", variant: :outline,
+            options: { class: "h-3.5 w-3.5 text-dash-fg-subtle" } %>
+      <span class="text-dash-fg font-medium tabular-nums">
+        <%= number_with_delimiter(shortened_url.clicks_count) %>
       </span>
-      <span class="text-dash-fg-subtle">·</span>
-      <%= link_to shortened_url.target_url, target: "_blank", rel: "noopener",
-            class: "text-dash-fg-subtle hover:text-dash-fg-muted truncate
-                    flex items-center gap-1 min-w-0" do %>
-        <span class="truncate"><%= truncate(shortened_url.target_url.sub(%r{https?://}, ""), length: 48) %></span>
-        <%= heroicon "arrow-top-right-on-square", variant: :outline,
-              options: { class: "h-3 w-3 shrink-0" } %>
-      <% end %>
+    </div>
+
+    <%# Created %>
+    <div class="hidden md:block text-[0.8rem] text-dash-fg-muted min-w-24 text-right tabular-nums">
+      <%= time_ago_in_words(shortened_url.created_at) %> ago
+    </div>
+
+    <%# Chevron — indicates drill-in %>
+    <%= heroicon "chevron-right", variant: :mini,
+          options: { class: "h-4 w-4 text-dash-fg-subtle
+                             group-hover:text-dash-fg-muted transition-colors" } %>
+
+    <%# Mobile-only compact badge (clicks + relative time) %>
+    <div class="md:hidden flex flex-col items-end text-[0.75rem]
+                text-dash-fg-muted tabular-nums col-start-2">
+      <span class="text-dash-fg font-medium">
+        <%= pluralize(shortened_url.clicks_count, "click") %>
+      </span>
+      <span class="text-dash-fg-subtle">
+        <%= time_ago_in_words(shortened_url.created_at) %> ago
+      </span>
     </div>
   </div>
-
-  <%# Clicks %>
-  <div class="hidden md:flex items-center gap-1.5 text-[0.82rem] text-dash-fg-muted min-w-[4rem] justify-end">
-    <%= heroicon "cursor-arrow-rays", variant: :outline,
-          options: { class: "h-3.5 w-3.5 text-dash-fg-subtle" } %>
-    <span class="text-dash-fg font-medium tabular-nums">
-      <%= number_with_delimiter(shortened_url.clicks_count) %>
-    </span>
-  </div>
-
-  <%# Created %>
-  <div class="hidden md:flex items-center gap-1.5 text-[0.8rem] text-dash-fg-muted min-w-[6rem] justify-end tabular-nums">
-    <%= time_ago_in_words(shortened_url.created_at) %> ago
-  </div>
-
-  <%# Compact click+date badge on mobile %>
-  <div class="md:hidden flex flex-col items-end text-[0.75rem] text-dash-fg-muted tabular-nums">
-    <span class="text-dash-fg font-medium">
-      <%= pluralize(shortened_url.clicks_count, "click") %>
-    </span>
-    <span class="text-dash-fg-subtle">
-      <%= time_ago_in_words(shortened_url.created_at) %> ago
-    </span>
-  </div>
-</article>
+<% end %>
