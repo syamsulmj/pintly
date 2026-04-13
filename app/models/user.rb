@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   has_secure_password
+  has_many :shortened_urls
 
   normalizes :email, with: ->(email) { email.strip.downcase }
 
