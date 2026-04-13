@@ -1,0 +1,28 @@
+<% content_for(:title, "Edit link · Pintly") %>
+
+<%# ─────────────────────────────────────────────────────── Top nav %>
+<%= render "layouts/top_nav" %>
+
+<main class="max-w-xl mx-auto px-5 md:px-8 py-12">
+
+  <section class="mb-6">
+    <h1 class="text-[1.5rem] font-semibold tracking-tight text-dash-fg mb-1">
+      Edit short link
+    </h1>
+    <p class="text-[0.9rem] text-dash-fg-muted">
+      Update the destination URL for this short link.
+    </p>
+  </section>
+
+  <% if flash[:alert] %>
+    <div class="mb-4 px-4 py-3 rounded-md
+                bg-dash-danger/10 border border-dash-danger/30
+                text-[0.85rem] text-dash-danger flex items-start gap-2">
+      <%= heroicon "exclamation-triangle", variant: :mini,
+            options: { class: "h-4 w-4 shrink-0 mt-0.5" } %>
+      <span><%= flash[:alert] %></span>
+    </div>
+  <% end %>
+
+  <%= render "shortened_urls/form", shortened_url: @shortened_url %>
+</main>

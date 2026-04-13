@@ -1,0 +1,72 @@
+<%#
+  Reusable form for creating and editing a shortened URL.
+
+  Required local:
+    - shortened_url: a ShortenedUrl instance
+        - new_record? => POST /shortened_urls   (create)
+        - persisted?  => PATCH /shortened_urls/:id (update)
+
+  `form_with model:` auto-determines the correct HTTP verb and URL
+  from the model's persistence state.
+%>
+
+<%
+  input_classes = "w-full px-3 py-2 rounded-md " \
+                  "bg-dash-bg border border-dash-border " \
+                  "text-[0.9rem] text-dash-fg font-dash-mono " \
+                  "placeholder:text-dash-fg-subtle " \
+                  "transition-colors duration-150 " \
+                  "hover:border-dash-border-strong " \
+                  "focus:outline-none focus:border-dash-accent " \
+                  "focus:ring-2 focus:ring-dash-accent-glow"
+%>
+
+<%= form_with model: shortened_url, local: true,
+      class: "flex flex-col gap-5
+              bg-dash-surface border border-dash-border rounded-lg p-6" do |form| %>
+
+  <%# Title — editable only on existing records; new records get it auto-fetched %>
+  <% if shortened_url.persisted? %>
+    <div class="flex flex-col gap-1.5">
+      <%= form.label :title, "Title",
+            class: "text-[0.82rem] font-medium text-dash-fg" %>
+      <%= form.text_field :title,
+            autofocus: true,
+            placeholder: "Give your link a memorable name",
+            class: input_classes %>
+      <p class="text-[0.75rem] text-dash-fg-subtle mt-0.5">
+        Shown in your dashboard and link previews.
+      </p>
+    </div>
+  <% end %>
+
+  <div class="flex flex-col gap-1.5">
+    <%= form.label :target_url, "Destination URL",
+          class: "text-[0.82rem] font-medium text-dash-fg" %>
+    <%= form.url_field :target_url,
+          required: true,
+          autofocus: shortened_url.new_record?,
+          placeholder: "https://example.com/some-long-url",
+          class: input_classes %>
+    <p class="text-[0.75rem] text-dash-fg-subtle mt-0.5">
+      Must start with http:// or https://
+    </p>
+  </div>
+
+  <div class="flex items-center justify-end gap-2 pt-1">
+    <% cancel_path = shortened_url.persisted? ? shortened_url_path(shortened_url) : root_path %>
+    <%= link_to "Cancel", cancel_path,
+          class: "px-3.5 py-2 rounded-md
+                  text-[0.85rem] text-dash-fg-muted no-underline
+                  transition-colors duration-150
+                  hover:text-dash-fg hover:bg-dash-hover" %>
+
+    <%= form.submit(shortened_url.new_record? ? "Create link" : "Update link",
+          class: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md cursor-pointer
+                  bg-dash-accent text-white text-[0.85rem] font-medium border-0
+                  transition-colors duration-150
+                  hover:bg-dash-accent-hover
+                  focus-visible:outline-2 focus-visible:outline-offset-2
+                  focus-visible:outline-dash-accent") %>
+  </div>
+<% end %>
