@@ -1,0 +1,26 @@
+<header class="sticky top-0 z-20 border-b border-dash-border bg-dash-bg/80 backdrop-blur">
+  <div class="max-w-6xl mx-auto h-14 px-5 md:px-8 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <%= link_to root_path,
+            class: "flex items-center gap-2.5 no-underline" do %>
+        <div class="w-7 h-7 rounded bg-dash-accent/15 border border-dash-accent/40
+                    flex items-center justify-center">
+          <%= heroicon "link", variant: :solid,
+                options: { class: "h-3.5 w-3.5 text-dash-accent" } %>
+        </div>
+        <span class="text-[0.92rem] font-semibold tracking-tight text-dash-fg">Pintly</span>
+      <% end %>
+    </div>
+
+    <%= link_to root_path,
+          class: "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md
+                  text-[0.82rem] text-dash-fg-muted no-underline
+                  border border-dash-border
+                  transition-colors duration-150
+                  hover:text-dash-fg hover:bg-dash-hover hover:border-dash-border-strong" do %>
+      <%= heroicon "arrow-left", variant: :mini,
+            options: { class: "h-3.5 w-3.5" } %>
+      Back
+    <% end %>
+  </div>
+</header>
