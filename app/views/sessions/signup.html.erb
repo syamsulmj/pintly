@@ -1,0 +1,90 @@
+<% content_for(:title, "Sign up · Pintly") %>
+
+<%
+  label_classes = "block text-fg-label font-mono font-medium " \
+                  "text-[0.68rem] tracking-[0.18em] uppercase mb-2 " \
+                  "before:content-['>'] before:text-accent-primary " \
+                  "before:font-bold before:mr-1"
+
+  input_classes = "w-full bg-bg-input border border-border-pixel " \
+                  "text-fg-primary font-mono font-medium text-[0.92rem] " \
+                  "px-4 py-3 outline-none transition-[border-color,box-shadow,background] " \
+                  "placeholder:text-fg-muted placeholder:tracking-[0.05em] " \
+                  "hover:border-border-accent " \
+                  "focus:border-accent-primary focus:bg-[#0c0c15] " \
+                  "focus:shadow-[0_0_0_1px_var(--color-accent-primary),_0_0_18px_rgba(255,210,63,0.18)]"
+
+  submit_classes = "block w-full mt-2 px-4 py-3 cursor-pointer " \
+                   "bg-accent-primary text-bg-panel border-0 " \
+                   "font-display font-bold text-base tracking-[0.18em] uppercase " \
+                   "transition-[transform,box-shadow,background] " \
+                   "hover:bg-accent-primary-bright hover:-translate-x-[2px] hover:-translate-y-[2px] " \
+                   "hover:shadow-[4px_4px_0_var(--color-accent-hot)] " \
+                   "active:translate-x-0 active:translate-y-0 active:shadow-none " \
+                   "focus-visible:outline-2 focus-visible:outline-accent-hot focus-visible:outline-offset-[3px]"
+%>
+
+<%= render(
+  "shared/auth_frame",
+  title:          "AUTH // REGISTER",
+  title_heading:  "Sign up",
+  subtitle:       "Create a new player profile to start shortening.",
+  tagline_pre:    "INSERT COIN",
+  tagline_accent: "NEW GAME"
+) do %>
+
+  <% if flash[:alert] %>
+    <div class="mb-4 px-4 py-3 text-[0.8rem] tracking-[0.02em]
+                text-accent-hot
+                bg-accent-hot/10 border border-accent-hot/60
+                animate-alert-shake
+                before:content-['[!]'] before:font-bold before:tracking-widest before:mr-2">
+      <%= flash[:alert] %>
+    </div>
+  <% end %>
+
+  <%= form_with url: signup_path, method: :post, local: true do |form| %>
+    <div class="mb-[1.1rem]">
+      <%= form.label :name, "Display name", class: label_classes %>
+      <%= form.text_field :name,
+            required: true,
+            autocomplete: "name",
+            placeholder: "PlayerOne",
+            class: input_classes %>
+    </div>
+
+    <div class="mb-[1.1rem]">
+      <%= form.label :email, "Email", class: label_classes %>
+      <%= form.email_field :email,
+            required: true,
+            autocomplete: "email",
+            placeholder: "player@arcade.io",
+            class: input_classes %>
+    </div>
+
+    <div class="mb-[1.1rem]">
+      <%= form.label :password, "Password", class: label_classes %>
+      <%= form.password_field :password,
+            required: true,
+            autocomplete: "new-password",
+            placeholder: "min. 6 characters",
+            class: input_classes %>
+    </div>
+
+    <%= form.submit "Create account", class: submit_classes %>
+  <% end %>
+
+  <div class="mt-6 pt-[1.15rem] border-t border-dashed border-border-pixel
+              text-center text-fg-muted text-[0.78rem] tracking-[0.02em]">
+    Already registered?
+    <%= link_to "Sign in", login_path,
+          class: "ml-1.5 font-semibold text-accent-primary " \
+                 "[text-shadow:0_0_8px_rgba(255,210,63,0.3)] " \
+                 "relative no-underline " \
+                 "after:content-[''] after:absolute after:left-0 after:-bottom-0.5 " \
+                 "after:w-full after:h-px after:bg-accent-primary " \
+                 "after:scale-x-50 after:origin-left " \
+                 "after:transition-transform after:duration-200 " \
+                 "hover:after:scale-x-100" %>
+  </div>
+<% end %>

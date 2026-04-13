@@ -1,1 +1,147 @@
 @import "tailwindcss";
+
+/* ==========================================================================
+   Pintly — Retro Arcade Terminal theme extensions
+   ========================================================================== */
+
+@theme {
+  /* Colors */
+  --color-bg-panel: #0d0e14;
+  --color-bg-elevated: #141621;
+  --color-bg-input: #0a0a0f;
+
+  --color-fg-primary: #f5e6d3;
+  --color-fg-muted: #7e7a82;
+  --color-fg-label: #c5b8a3;
+
+  --color-accent-primary: #ffd23f;
+  --color-accent-primary-bright: #ffdc56;
+  --color-accent-hot: #ff4081;
+
+  --color-border-pixel: #2a2a35;
+  --color-border-accent: #3d3825;
+
+  /* Fonts */
+  --font-display: "Pixelify Sans", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ─── ANIMATION TIMING — change these to adjust speeds ──────────────────
+     The auth page animation timeline:
+        0ms          page loads, loader is visible
+        ↓
+     [loader-show-for]  loader stays visible
+        ↓
+     [loader-fade-out]  loader fades away while form enlarges in parallel
+     [form-appear]      form scales from 0.25 → 1 with spring overshoot
+   ─────────────────────────────────────────────────────────────────────── */
+  --time-loader-show-for: 300ms;     /* how long the loader is visible before fading */
+  --time-loader-fade-out: 250ms;     /* how long the loader takes to disappear */
+  --time-form-appear:     850ms;     /* how long the form takes to scale in */
+  --time-pulse-stagger:   150ms;     /* offset between each pulse block */
+  --time-pulse-cycle:     750ms;     /* how long one full pulse takes */
+
+  /* Animation definitions — they reference the timing vars above */
+  --animate-loader-pulse:    loaderPulse var(--time-pulse-cycle) ease-in-out infinite;
+  --animate-loader-fadeout:  loaderFadeOut var(--time-loader-fade-out) ease-out var(--time-loader-show-for) forwards;
+  --animate-form-enlarge:    formEnlarge var(--time-form-appear) cubic-bezier(0.34, 1.56, 0.64, 1) var(--time-loader-show-for) forwards;
+  --animate-status-blink:    statusBlink 1.5s ease-in-out infinite;
+  --animate-cursor-blink:    cursorBlink 1s step-start infinite;
+  --animate-alert-shake:     alertShake 0.45s ease-in-out;
+
+  @keyframes loaderPulse {
+    0%, 100% { opacity: 0.25; transform: scale(0.7); }
+    50%      { opacity: 1;    transform: scale(1); }
+  }
+
+  @keyframes loaderFadeOut {
+    to { opacity: 0; visibility: hidden; }
+  }
+
+  @keyframes formEnlarge {
+    0%   { opacity: 0; transform: scale(0.25); }
+    60%  { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes statusBlink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+  }
+
+  @keyframes cursorBlink {
+    50% { opacity: 0; }
+  }
+
+  @keyframes alertShake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-4px); }
+    75%      { transform: translateX(4px); }
+  }
+}
+
+/* ---- Custom utilities for things Tailwind doesn't express cleanly ---- */
+
+/* Horizontal scanline texture — CRT overlay */
+@utility bg-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(255, 210, 63, 0.018) 2px,
+    rgba(255, 210, 63, 0.018) 3px
+  );
+}
+
+/* Stronger pixel grain — for the art panel */
+@utility bg-pixel-grain {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 3px
+  );
+}
+
+/* Dark vignette fading into the form panel on the right */
+@utility bg-art-vignette {
+  background: linear-gradient(
+    90deg,
+    transparent 55%,
+    rgba(13, 14, 20, 0.75) 100%
+  );
+  box-shadow:
+    inset 0 0 200px rgba(0, 0, 0, 0.85),
+    inset -60px 0 140px rgba(13, 14, 20, 0.9);
+}
+
+/* Preserve pixel-art crispness when scaling */
+@utility img-pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Loader pulse block — the 3 amber squares.
+   Using :nth-child to stagger the pulse, so we don't need inline styles. */
+@utility loader-block {
+  width: 14px;
+  height: 14px;
+  background: var(--color-accent-primary);
+  box-shadow: 0 0 14px rgba(255, 210, 63, 0.6);
+  animation: var(--animate-loader-pulse);
+
+  &:nth-child(2) { animation-delay: var(--time-pulse-stagger); }
+  &:nth-child(3) { animation-delay: calc(var(--time-pulse-stagger) * 2); }
+}
+
+/* Amber phosphor glow text */
+@utility text-phosphor {
+  text-shadow: 0 0 14px rgba(255, 210, 63, 0.45);
+}
+
+/* Hard shadow used on display text over the art panel */
+@utility text-pixel-shadow {
+  text-shadow:
+    3px 3px 0 var(--color-bg-panel),
+    0 0 28px rgba(0, 0, 0, 0.85);
+}

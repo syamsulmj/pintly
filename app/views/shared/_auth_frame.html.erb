@@ -1,0 +1,130 @@
+<%#
+  Shared auth frame — split-pane retro arcade terminal aesthetic.
+  Locals:
+    title:          String — status-bar right-side tag
+    title_heading:  String — the big heading
+    subtitle:       String — small copy under the heading
+    tagline_pre:    String — pre-accent text
+    tagline_accent: String — amber-highlighted accent word
+%>
+
+<div class="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] min-h-screen w-screen">
+
+  <%# ──────────────────────────────────────────────── Left: pixel art panel %>
+  <aside
+    class="relative overflow-hidden img-pixelated bg-cover bg-center bg-no-repeat border-r border-border-pixel min-h-[220px] md:min-h-0"
+    style="background-image: url('<%= asset_path("pixel_art.gif") %>');"
+    aria-hidden="true">
+
+    <%# vignette + rightward fade %>
+    <div class="absolute inset-0 bg-art-vignette pointer-events-none z-10"></div>
+
+    <%# horizontal grain %>
+    <div class="absolute inset-0 bg-pixel-grain pointer-events-none z-20"></div>
+
+    <%# badge %>
+    <div class="absolute top-6 left-6 md:top-10 md:left-10 z-30
+                px-4 py-2 bg-bg-panel/75 border border-accent-primary/40
+                text-accent-primary text-phosphor
+                font-display font-bold text-[0.75rem] tracking-[0.35em]
+                backdrop-blur-sm">
+      PINTLY
+    </div>
+
+    <%# tagline %>
+    <div class="hidden md:block absolute bottom-14 left-10 right-10 z-30
+                font-display font-bold text-[2.4rem] leading-[1.1]
+                text-fg-primary text-pixel-shadow tracking-[0.01em]">
+      <%= tagline_pre %><br>
+      <span class="text-accent-primary [text-shadow:3px_3px_0_var(--color-bg-panel),_0_0_20px_rgba(255,210,63,0.45)]">
+        <%= tagline_accent %>
+      </span>
+    </div>
+
+    <%# footer meta %>
+    <div class="hidden md:flex absolute bottom-5 left-10 right-10 z-30
+                justify-between items-center
+                text-fg-muted text-[0.65rem] tracking-[0.25em] uppercase
+                [text-shadow:2px_2px_0_var(--color-bg-panel)]">
+      <span class="flex items-center gap-2">
+        <span class="inline-block w-[6px] h-[6px] bg-accent-primary animate-status-blink
+                     shadow-[0_0_8px_var(--color-accent-primary)]"></span>
+        ONLINE
+      </span>
+      <span>v0.1.0 · BUILD 20260413</span>
+    </div>
+  </aside>
+
+  <%# ──────────────────────────────────────────── Right: terminal form panel %>
+  <main
+    class="relative flex items-center justify-center overflow-hidden
+           px-5 py-8 md:px-10 md:py-12
+           bg-[radial-gradient(ellipse_at_top_right,rgba(255,210,63,0.03),transparent_60%)]"
+    role="main">
+
+    <%# scanline overlay %>
+    <div class="absolute inset-0 bg-scanlines pointer-events-none z-[1]"></div>
+
+    <%# corner coords decoration %>
+    <span class="hidden md:inline absolute top-6 right-8 z-30
+                 text-fg-muted text-[0.65rem] tracking-[0.2em]">
+      X:042 · Y:108
+    </span>
+    <span class="hidden md:inline absolute bottom-6 right-8 z-30
+                 text-fg-muted text-[0.65rem] tracking-[0.2em]">
+      © PINTLY ARCADE
+    </span>
+
+    <%#
+      Loader — three amber pulse blocks centered on the panel.
+      Stays visible for `--time-loader-show-for`, then fades out over
+      `--time-loader-fade-out`. The form scales in at the same moment
+      the loader starts fading. Adjust timing in app/assets/tailwind/application.css.
+    %>
+    <div class="absolute inset-0 flex items-center justify-center gap-[0.65rem]
+                z-[20] animate-loader-fadeout"
+         aria-hidden="true">
+      <span class="loader-block"></span>
+      <span class="loader-block"></span>
+      <span class="loader-block"></span>
+    </div>
+
+    <%# form card — scales in after 100ms %>
+    <section
+      class="relative z-[2] w-full max-w-[420px]
+             bg-bg-elevated border border-border-pixel
+             px-8 pt-9 pb-8
+             opacity-0 animate-form-enlarge
+             shadow-[0_24px_60px_rgba(0,0,0,0.7),_inset_0_1px_0_rgba(255,210,63,0.06)]
+             before:content-[''] before:absolute before:-top-px before:-left-px
+             before:w-[14px] before:h-[14px]
+             before:border-t-2 before:border-l-2 before:border-accent-primary
+             after:content-[''] after:absolute after:-bottom-px after:-right-px
+             after:w-[14px] after:h-[14px]
+             after:border-b-2 after:border-r-2 after:border-accent-primary">
+
+      <%# status bar %>
+      <div class="flex items-center gap-2 text-fg-muted text-[0.65rem]
+                  tracking-[0.22em] uppercase
+                  mb-5 pb-4 border-b border-dashed border-border-pixel">
+        <span class="w-[7px] h-[7px] bg-accent-primary animate-status-blink
+                     shadow-[0_0_8px_var(--color-accent-primary)]"></span>
+        <span>SYSTEM READY</span>
+        <span class="flex-1"></span>
+        <span><%= title %></span>
+      </div>
+
+      <%# heading %>
+      <h1 class="font-display font-bold text-[2.1rem] leading-none
+                 tracking-[0.02em] mb-2
+                 text-accent-primary text-phosphor">
+        <%= title_heading %><span class="inline-block ml-[0.15em] animate-cursor-blink">▋</span>
+      </h1>
+      <p class="text-fg-muted text-[0.82rem] tracking-[0.03em] mb-7">
+        <%= subtitle %>
+      </p>
+
+      <%= yield %>
+    </section>
+  </main>
+</div>
