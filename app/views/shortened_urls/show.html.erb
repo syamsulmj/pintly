@@ -1,13 +1,256 @@
+<% content_for(:title, "#{@shortened_url.title.presence || 'Link details'} · Pintly") %>
+<% short_url = "#{request.base_url}/#{@shortened_url.short_code}" %>
 
 <%= render "layouts/top_nav" %>
-<main class="max-w-xl mx-auto px-5 md:px-8 py-12">
-    <div>
-        helloo 
-        <%= "#{request.base_url}/#{(@shortened_url.short_code)}" %>
-        <%= @shortened_url.target_url %>
 
-        <%= link_to "Edit", edit_shortened_url_path(@shortened_url), class: "px-3.5 py-2 rounded-md text-[0.85rem] text-dash-fg-muted no-underline transition-colors duration-150 hover:bg-dash-hover" %>
+<main class="max-w-6xl mx-auto px-5 md:px-8 py-10 space-y-8">
 
-        <%= button_to "Delete", @shortened_url, method: :delete, confirm: "Are you sure?", class: "px-3.5 py-2 rounded-md text-[0.85rem] text-dash-fg-muted no-underline transition-colors duration-150 hover:bg-dash-hover" %>
+  <%# ────────────────────────────────────── Back link %>
+  <div>
+    <%= link_to root_path,
+          class: "inline-flex items-center gap-1.5 text-[0.8rem] text-dash-fg-muted
+                  no-underline transition-colors duration-150 hover:text-dash-fg" do %>
+      <%= heroicon "arrow-left", variant: :mini, options: { class: "h-3.5 w-3.5" } %>
+      Back to dashboard
+    <% end %>
+  </div>
+
+  <%# ────────────────────────────────────── Hero: identity + actions %>
+  <section class="flex flex-col md:flex-row md:items-start md:justify-between gap-5
+                  pb-8 border-b border-dash-border">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2 text-[0.7rem] tracking-[0.18em] uppercase
+                  text-dash-fg-subtle mb-2">
+        <%= heroicon "link", variant: :mini, options: { class: "h-3.5 w-3.5" } %>
+        Short link
+      </div>
+      <h1 class="font-dash-mono text-[1.4rem] md:text-[1.6rem] font-semibold
+                 text-dash-fg tracking-tight mb-3 break-all">
+        <%= short_url.sub(%r{https?://}, "") %>
+      </h1>
+
+      <div class="space-y-1.5 text-[0.88rem]">
+        <div class="flex items-center gap-2 text-dash-fg-muted">
+          <span class="text-dash-fg-subtle min-w-16 text-[0.72rem] uppercase tracking-[0.14em]">Title</span>
+          <span class="text-dash-fg truncate">
+            <%= @shortened_url.title.presence || "—" %>
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-dash-fg-muted">
+          <span class="text-dash-fg-subtle min-w-16 text-[0.72rem] uppercase tracking-[0.14em]">Target</span>
+          <%= link_to @shortened_url.target_url, target: "_blank", rel: "noopener",
+                class: "text-dash-fg hover:text-dash-accent transition-colors truncate
+                        inline-flex items-center gap-1" do %>
+            <span class="truncate"><%= truncate(@shortened_url.target_url, length: 60) %></span>
+            <%= heroicon "arrow-top-right-on-square", variant: :mini,
+                  options: { class: "h-3 w-3 shrink-0" } %>
+          <% end %>
+        </div>
+        <div class="flex items-center gap-2 text-dash-fg-muted">
+          <span class="text-dash-fg-subtle min-w-16 text-[0.72rem] uppercase tracking-[0.14em]">Created</span>
+          <span class="text-dash-fg tabular-nums">
+            <%= @shortened_url.created_at.strftime("%b %-d, %Y at %-l:%M %p") %>
+          </span>
+        </div>
+      </div>
     </div>
+
+    <%# Actions — edit + delete %>
+    <div class="flex items-center gap-2 shrink-0">
+      <%= link_to edit_shortened_url_path(@shortened_url),
+            class: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md
+                    text-[0.82rem] font-medium text-dash-fg no-underline
+                    bg-dash-surface border border-dash-border
+                    transition-colors duration-150
+                    hover:bg-dash-hover hover:border-dash-border-strong" do %>
+        <%= heroicon "pencil-square", variant: :mini, options: { class: "h-3.5 w-3.5" } %>
+        Edit
+      <% end %>
+
+      <%= button_to @shortened_url,
+            method: :delete,
+            form: { data: { turbo_confirm: "Delete this link permanently? Visit history will be lost." } },
+            class: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md cursor-pointer
+                    text-[0.82rem] font-medium text-dash-danger
+                    bg-transparent border border-dash-danger/30
+                    transition-colors duration-150
+                    hover:bg-dash-danger/10 hover:border-dash-danger/60" do %>
+        <%= heroicon "trash", variant: :mini, options: { class: "h-3.5 w-3.5" } %>
+        Delete
+      <% end %>
+    </div>
+  </section>
+
+  <%# ────────────────────────────────────── Metrics row %>
+  <% stats = [
+    { label: "Total clicks",      value: @analytics.total_clicks,     icon: "cursor-arrow-rays" },
+    { label: "Unique countries",  value: @analytics.unique_countries, icon: "globe-alt" },
+    { label: "Top country",       value: (ISO3166::Country[@analytics.top_country]&.common_name || @analytics.top_country || "—"),
+      icon: "map-pin", truncate: true },
+    { label: "Last visit",        value: (@analytics.last_visit_at ? "#{time_ago_in_words(@analytics.last_visit_at)} ago" : "Never"),
+      icon: "clock", truncate: true },
+  ] %>
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <% stats.each do |stat| %>
+      <div class="p-4 bg-dash-surface border border-dash-border rounded-lg
+                  transition-colors duration-150 hover:border-dash-border-strong">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[0.72rem] font-medium text-dash-fg-muted tracking-tight">
+            <%= stat[:label] %>
+          </span>
+          <%= heroicon stat[:icon], variant: :outline,
+                options: { class: "h-3.5 w-3.5 text-dash-fg-subtle" } %>
+        </div>
+        <div class="<%= stat[:truncate] ? 'text-[1.05rem]' : 'text-[1.6rem]' %>
+                    font-semibold text-dash-fg tabular-nums leading-none truncate">
+          <% if stat[:value].is_a?(Numeric) %>
+            <%= number_with_delimiter(stat[:value]) %>
+          <% else %>
+            <%= stat[:value] %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </section>
+
+  <%# ────────────────────────────────────── Geographic map %>
+  <section class="bg-dash-surface border border-dash-border rounded-lg overflow-hidden">
+    <div class="px-5 py-4 border-b border-dash-border">
+      <h2 class="text-[0.95rem] font-semibold text-dash-fg tracking-tight">
+        Visits by location
+      </h2>
+      <p class="text-[0.78rem] text-dash-fg-muted mt-0.5">
+        Hover any country for a city-level breakdown.
+      </p>
+    </div>
+
+    <div
+      class="relative min-h-[360px] md:min-h-[480px]"
+      data-controller="visits-map"
+      data-visits-map-countries-value="<%= @map_data.to_json %>">
+
+      <canvas
+        data-visits-map-target="canvas"
+        class="block w-full h-[360px] md:h-[480px]"></canvas>
+
+      <div
+        data-visits-map-target="empty"
+        class="hidden absolute inset-0 flex-col items-center justify-center
+               text-center px-6 gap-3">
+        <div class="flex items-center justify-center w-11 h-11 rounded-full
+                    bg-dash-elevated border border-dash-border-strong mb-3">
+          <%= heroicon "globe-alt", variant: :outline,
+                options: { class: "h-5 w-5 text-dash-fg-muted" } %>
+        </div>
+        <p class="text-[0.92rem] font-medium text-dash-fg mb-1">No visits yet</p>
+        <p class="text-[0.82rem] text-dash-fg-muted max-w-xs">
+          Share this link — visits will populate the map in real time.
+        </p>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <%# ────────────────────────────────────── Recent visits (paginated) %>
+  <section>
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-[0.95rem] font-semibold text-dash-fg tracking-tight">
+        Recent visits
+      </h2>
+      <span class="text-[0.78rem] text-dash-fg-muted tabular-nums">
+        <%= pluralize(@analytics.total_clicks, "visit") %>
+      </span>
+    </div>
+
+    <% if @paginated_visits.any? %>
+      <div class="bg-dash-surface border border-dash-border rounded-lg overflow-hidden">
+        <%# Table header — desktop only %>
+        <div class="hidden md:grid grid-cols-[1.5fr_1fr_auto] gap-4 px-5 py-3
+                    border-b border-dash-border
+                    text-[0.68rem] font-medium tracking-[0.14em] uppercase text-dash-fg-subtle">
+          <span>Location</span>
+          <span>IP</span>
+          <span class="text-right">When</span>
+        </div>
+
+        <%# Rows %>
+        <% @paginated_visits.each do |visit| %>
+          <div class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_auto] gap-1 md:gap-4
+                      px-5 py-3 text-[0.82rem]
+                      border-b border-dash-border last:border-b-0
+                      transition-colors duration-150 hover:bg-dash-hover">
+            <div class="flex items-center gap-2 text-dash-fg min-w-0">
+              <%= heroicon "map-pin", variant: :mini,
+                    options: { class: "h-3 w-3 text-dash-fg-subtle shrink-0" } %>
+              <span class="truncate">
+                <%= visit.city %> · <%= ISO3166::Country[visit.country]&.common_name || visit.country %>
+              </span>
+            </div>
+            <div class="text-dash-fg-muted font-dash-mono text-[0.78rem] truncate">
+              <%= visit.ip_address %>
+            </div>
+            <div class="text-dash-fg-muted tabular-nums md:text-right text-[0.78rem]">
+              <%= visit.created_at.strftime("%b %-d, %-l:%M %p") %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <%# Pagination — pagy provides the logic, we style the output %>
+      <% if @pagy.pages > 1 %>
+        <nav class="flex items-center justify-between mt-4" aria-label="Pagination">
+          <p class="text-[0.75rem] text-dash-fg-subtle tabular-nums">
+            Page <%= @pagy.page %> of <%= @pagy.pages %>
+          </p>
+
+          <% button_classes = "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md " \
+                              "text-[0.78rem] no-underline bg-dash-surface border border-dash-border " \
+                              "transition-colors duration-150" %>
+          <% active_classes   = "#{button_classes} text-dash-fg hover:bg-dash-hover hover:border-dash-border-strong" %>
+          <% disabled_classes = "#{button_classes} text-dash-fg-subtle opacity-50" %>
+
+          <div class="flex items-center gap-1">
+            <% if @pagy.prev %>
+              <%= link_to pagy_url_for(@pagy, @pagy.prev), class: active_classes do %>
+                <%= heroicon "chevron-left", variant: :mini, options: { class: "h-3 w-3" } %>
+                Previous
+              <% end %>
+            <% else %>
+              <span class="<%= disabled_classes %>">
+                <%= heroicon "chevron-left", variant: :mini, options: { class: "h-3 w-3" } %>
+                Previous
+              </span>
+            <% end %>
+
+            <% if @pagy.next %>
+              <%= link_to pagy_url_for(@pagy, @pagy.next), class: active_classes do %>
+                Next
+                <%= heroicon "chevron-right", variant: :mini, options: { class: "h-3 w-3" } %>
+              <% end %>
+            <% else %>
+              <span class="<%= disabled_classes %>">
+                Next
+                <%= heroicon "chevron-right", variant: :mini, options: { class: "h-3 w-3" } %>
+              </span>
+            <% end %>
+          </div>
+        </nav>
+      <% end %>
+    <% else %>
+      <div class="flex flex-col items-center justify-center text-center py-16
+                  bg-dash-surface border border-dash-border rounded-lg">
+        <div class="flex items-center justify-center w-11 h-11 rounded-full
+                    bg-dash-elevated border border-dash-border-strong mb-4">
+          <%= heroicon "cursor-arrow-rays", variant: :outline,
+                options: { class: "h-5 w-5 text-dash-fg-muted" } %>
+        </div>
+        <p class="text-[0.92rem] font-medium text-dash-fg mb-1">No visits yet</p>
+        <p class="text-[0.82rem] text-dash-fg-muted max-w-xs">
+          Your recent visits will appear here.
+        </p>
+      </div>
+    <% end %>
+  </section>
+
 </main>

@@ -3,6 +3,9 @@ class ShortenedUrlsController < ApplicationController
 
   def show
     @shortened_url = current_user.shortened_urls.find(params[:id])
+    @analytics = AnalyticsQuery.new(@shortened_url)
+    @map_data = @analytics.map_data
+    @pagy, @paginated_visits = pagy(@shortened_url.visits.order(created_at: :desc), limit: 10)
   end
 
   def new
