@@ -1,5 +1,6 @@
 class ShortenedUrl < ApplicationRecord
   belongs_to :user
+  has_many :visits
 
   validates_uniqueness_of :short_code, conditions: -> { where(deleted_at: nil) }
   validates :short_code, presence: true, length: { maximum: 15 }
