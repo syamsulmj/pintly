@@ -7,7 +7,7 @@
     - shortened_url_counter  zero-based index (unused here)
 %>
 
-<% short_url = "#{request.base_url}/#{shortened_url.short_code}" %>
+<% short_link = short_url(shortened_url) %>
 
 <%= link_to shortened_url_path(shortened_url),
       class: "group block no-underline
@@ -29,13 +29,13 @@
         <span class="font-dash-mono text-[0.84rem] font-medium
                      text-dash-fg group-hover:text-dash-accent
                      transition-colors truncate">
-          <%= short_url.sub(%r{https?://}, "") %>
+          <%= short_link.sub(%r{https?://}, "") %>
         </span>
       </div>
 
       <div class="flex items-center gap-2 text-[0.78rem] text-dash-fg-muted min-w-0">
         <span class="truncate">
-          <%= shortened_url.title.presence || "Untitled" %>
+          <%= display_title(shortened_url) %>
         </span>
         <span class="text-dash-fg-subtle shrink-0">·</span>
         <span class="text-dash-fg-subtle truncate">

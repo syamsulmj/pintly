@@ -1,5 +1,5 @@
-<% content_for(:title, "#{@shortened_url.title.presence || 'Link details'} · Pintly") %>
-<% short_url = "#{request.base_url}/#{@shortened_url.short_code}" %>
+<% content_for(:title, "#{display_title(@shortened_url)} · Pintly") %>
+<% short_link = short_url(@shortened_url) %>
 
 <%= render "layouts/top_nav" %>
 
@@ -26,14 +26,14 @@
       </div>
       <h1 class="font-dash-mono text-[1.4rem] md:text-[1.6rem] font-semibold
                  text-dash-fg tracking-tight mb-3 break-all">
-        <%= short_url.sub(%r{https?://}, "") %>
+        <%= short_link.sub(%r{https?://}, "") %>
       </h1>
 
       <div class="space-y-1.5 text-[0.88rem]">
         <div class="flex items-center gap-2 text-dash-fg-muted">
           <span class="text-dash-fg-subtle min-w-16 text-[0.72rem] uppercase tracking-[0.14em]">Title</span>
           <span class="text-dash-fg truncate">
-            <%= @shortened_url.title.presence || "—" %>
+            <%= display_title(@shortened_url) %>
           </span>
         </div>
         <div class="flex items-center gap-2 text-dash-fg-muted">
