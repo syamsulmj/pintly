@@ -4,7 +4,7 @@ class GeolocationService
     IPAddr.new("10.0.0.0/8"),
     IPAddr.new("172.16.0.0/12"),
     IPAddr.new("192.168.0.0/16"),
-    IPAddr.new("::1"),
+    IPAddr.new("::1")
   ].freeze
 
   def initialize(ip_address)
@@ -21,7 +21,7 @@ class GeolocationService
       country: response.country,
       city: response.city,
       latitude: response.latitude,
-      longitude: response.longitude,
+      longitude: response.longitude
     }
   rescue Geocoder::Error, SocketError, Timeout::Error
     nil

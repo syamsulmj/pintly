@@ -8,7 +8,7 @@ RSpec.describe GeolocationWorker do
         country: "MY",
         city: "Petaling Jaya",
         latitude: 3.1073,
-        longitude: 101.6067,
+        longitude: 101.6067
       }
 
       stub_request(:get, "http://ipinfo.io/#{visit.ip_address}/geo").to_return(
@@ -22,7 +22,7 @@ RSpec.describe GeolocationWorker do
           loc: "#{geolocation_data[:latitude]},#{geolocation_data[:longitude]}",
           org: "AS4818 DiGi Telecommunications Sdn. Bhd.",
           timezone: "Asia/Kuala_Lumpur",
-          postal: "46547",
+          postal: "46547"
         }.to_json,
       )
 

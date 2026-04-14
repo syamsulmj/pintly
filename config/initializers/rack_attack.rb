@@ -29,7 +29,7 @@ class Rack::Attack
     [
       429,
       { "Content-Type" => "text/plain", "Retry-After" => retry_after },
-      ["Rate limit exceeded. Please try again later.\n"],
+      [ "Rate limit exceeded. Please try again later.\n" ]
     ]
   end
 end

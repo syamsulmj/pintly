@@ -59,7 +59,7 @@ RSpec.describe "Sessions", type: :request do
         {
           email: "new@cats.com",
           name: "New Cat",
-          password: "secret123",
+          password: "secret123"
         }
       end
 

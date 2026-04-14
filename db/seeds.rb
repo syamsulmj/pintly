@@ -29,7 +29,7 @@ LINKS = [
   { short_code: "hn-news", title: "Hacker News",
     target_url: "https://news.ycombinator.com" },
   { short_code: "chartjs", title: "Chart.js — Simple yet flexible charts",
-    target_url: "https://www.chartjs.org" },
+    target_url: "https://www.chartjs.org" }
 ].freeze
 
 # ─── Visit distribution ───────────────────────────────────────────────────────
@@ -50,7 +50,7 @@ GEO_DISTRIBUTION = [
   [ "NL", %w[Amsterdam Rotterdam],                                               4 ],
   [ "SE", %w[Stockholm Gothenburg],                                              3 ],
   [ "ID", %w[Jakarta Surabaya],                                                  3 ],
-  [ "MX", %w[MexicoCity Guadalajara],                                            2 ],
+  [ "MX", %w[MexicoCity Guadalajara],                                            2 ]
 ].freeze
 
 # Deterministic pseudo-random so reruns produce stable data.
@@ -85,7 +85,7 @@ ActiveRecord::Base.transaction do
           country: country,
           city: city,
           created_at: timestamp,
-          updated_at: timestamp,
+          updated_at: timestamp
         }
       end
     end

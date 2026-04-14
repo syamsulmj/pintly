@@ -48,7 +48,7 @@ RSpec.describe TitleFetcherWorker, type: :job do
 
   def headers
     {
-      "Content-Type" => "text/html",
+      "Content-Type" => "text/html"
     }
   end
 end

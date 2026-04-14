@@ -33,7 +33,7 @@ RSpec.describe GeolocationService do
           loc: "3.1073,101.6067",
           org: "AS4818 DiGi Telecommunications Sdn. Bhd.",
           timezone: "Asia/Kuala_Lumpur",
-          postal: "46547",
+          postal: "46547"
         }.to_json,
       )
 
@@ -66,7 +66,7 @@ RSpec.describe GeolocationService do
       stub_request(:get, "http://ipinfo.io/#{ip_address}/geo").to_return(
         status: 200,
         body: {
-          ip: "123.123.123.123",
+          ip: "123.123.123.123"
         }.to_json,
       )
 

@@ -11,7 +11,7 @@ class UrlShortenerService
   def call
     short_code = generate_unique_short_code
 
-    return failure(["Failed to generate a unique short code"]) unless short_code
+    return failure([ "Failed to generate a unique short code" ]) unless short_code
 
     shortened_url = @user.shortened_urls.build(
       title: "",

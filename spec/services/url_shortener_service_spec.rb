@@ -82,13 +82,13 @@ RSpec.describe UrlShortenerService do
         service = UrlShortenerService.new(user: user, target_url: "https://oyen.com/somelongurlheretobeshortened")
 
         allow_any_instance_of(ShortenedUrl).to receive(:save).and_return(false)
-        allow_any_instance_of(ShortenedUrl).to receive_message_chain(:errors, :full_messages).and_return(["Some error"])
+        allow_any_instance_of(ShortenedUrl).to receive_message_chain(:errors, :full_messages).and_return([ "Some error" ])
 
         result = service.call
 
         expect(result.success?).to be false
         expect(result.shortened_url).to be_nil
-        expect(result.errors).to eq(["Some error"])
+        expect(result.errors).to eq([ "Some error" ])
       end
     end
   end
@@ -133,7 +133,7 @@ RSpec.describe UrlShortenerService do
 
   def headers
     {
-      "Content-Type" => "text/html",
+      "Content-Type" => "text/html"
     }
   end
 end

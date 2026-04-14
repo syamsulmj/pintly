@@ -45,7 +45,7 @@ class AnalyticsQuery
         iso_numeric: iso_numeric,
         country_name: country_name,
         total_visits: total_visits,
-        cities: cities,
+        cities: cities
       }
     }
   end

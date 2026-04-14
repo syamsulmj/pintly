@@ -1,6 +1,6 @@
 class SessionsController < ApplicationController
   layout "auth"
-  skip_before_action :require_login, only: [:login, :signup, :authenticate, :register]
+  skip_before_action :require_login, only: [ :login, :signup, :authenticate, :register ]
 
   def login
   end

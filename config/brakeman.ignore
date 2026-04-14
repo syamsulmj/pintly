@@ -1,0 +1,10 @@
+{
+  "ignored_warnings": [
+    {
+      "fingerprint": "7dfc6b625a2addd317cb850ff7e926eb3c2591ff4d80f1a37112ad01ab0dc3a0",
+      "note": "Intentional: URL shortener must redirect to external URLs"
+    }
+  ],
+  "updated": "2026-04-14",
+  "brakeman_version": "7.0.2"
+}

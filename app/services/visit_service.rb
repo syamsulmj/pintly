@@ -8,7 +8,7 @@ class VisitService
 
   def call
     shortened_url = ShortenedUrl.find_by(short_code: @short_code)
-    return failure(["Short url not found or does not exist"]) unless shortened_url
+    return failure([ "Short url not found or does not exist" ]) unless shortened_url
 
     visit = shortened_url.visits.build(ip_address: @ip_addr)
 
@@ -16,7 +16,7 @@ class VisitService
       GeolocationWorker.perform_later(visit.id)
       Result.new(success?: true, visit: visit, errors: [])
     else
-      failure(["Unable to create visit data"])
+      failure([ "Unable to create visit data" ])
     end
   end
 

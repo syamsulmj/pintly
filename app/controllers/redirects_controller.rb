@@ -1,5 +1,5 @@
 class RedirectsController < ApplicationController
-  skip_before_action :require_login, only: [:show]
+  skip_before_action :require_login, only: [ :show ]
 
   def show
     shortened_url = ShortenedUrl.find_by!(short_code: params[:short_code])
