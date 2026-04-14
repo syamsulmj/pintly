@@ -79,3 +79,5 @@ gem "countries", "~> 7.1"
 
 # Pagination [https://ddnexus.github.io/pagy/]
 gem "pagy", "~> 9.0"
+
+gem "rack-attack", "~> 6.8"
