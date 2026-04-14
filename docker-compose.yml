@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: pintly
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    ports:
+      - "3000:80"
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://pintly:password@db:5432/pintly_production
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      PINTLY_DATABASE_PASSWORD: password
+
+volumes:
+  postgres_data:
