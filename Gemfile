@@ -75,7 +75,7 @@ end
 gem "heroicons", "~> 2.2"
 
 # ISO 3166 country data (names, alpha-2/3, ISO numeric codes)
-gem "countries", "~> 7.1"
+gem "countries", "~> 8.1"
 
 # Pagination [https://ddnexus.github.io/pagy/]
 gem "pagy", "~> 9.0"
